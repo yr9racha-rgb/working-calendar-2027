@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working Calendar 2027 — PT Sunchirin Industries Indonesia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            warmIvory: '#FAFAF9',
+            slateCharcoal: '#334155',
+            mutedSlate: '#475569',
+            terracotta: '#C94A4A',
+            blushRose: '#FDE8E8',
+            blushHeader: '#F8D0D0',
+            blushText: '#9B2C2C',
+            sunchirinOrange: '#E64A19',
+            sunchirinGreen: '#1B7A3D',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAFAF9;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Smooth modal transition */
+    .modal-backdrop {
+      transition: opacity 0.2s ease-out;
+    }
+    .modal-panel {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease-out;
+    }
+
+    /* Print / PDF Optimization: 1-Page Landscape Executive Layout */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 9pt !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      header {
+        position: static !important;
+        box-shadow: none !important;
+        border-top-width: 3px !important;
+        padding-top: 2px !important;
+        padding-bottom: 4px !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 4px 0 0 0 !important;
+      }
+
+      /* Force 12-month grid visible in 4 columns x 3 rows on print */
+      #view-year {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      #view-month,
+      #view-summary {
+        display: none !important;
+      }
+
+      .month-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .month-card-header {
+        padding: 4px 8px !important;
+      }
+
+      .month-card-grid {
+        padding: 4px 6px !important;
+        gap: 1px !important;
+      }
+
+      .day-cell {
+        height: 18px !important;
+        font-size: 7.5pt !important;
+        border-radius: 4px !important;
+      }
+
+      .month-holiday-list {
+        padding: 4px 8px !important;
+        font-size: 6.5pt !important;
+        line-height: 1.25 !important;
+      }
+
+      .kpi-bar {
+        margin-bottom: 6px !important;
+        gap: 8px !important;
+      }
+
+      .kpi-card {
+        padding: 5px 10px !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-slate-200 selection:text-slate-900">
+
+  <!-- Top Corporate Header -->
+  <header class="bg-white border-t-4 border-t-slateCharcoal border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3.5">
+
+        <!-- Brand & Official SUNCRN Vector Logo -->
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div class="bg-white rounded-xl px-2.5 py-1.5 border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0">
+            <!-- Sharp Vector Logo: 9-segment Orange Rising Sun + Bold Green SUNCRN -->
+            <svg width="92" height="48" viewBox="0 0 180 94" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo PT Sunchirin Industries Indonesia (SUNCRN)">
+              <!-- Orange Semi-Circle Sun Dome -->
+              <path d="M 30 55 A 60 60 0 0 1 150 55 L 104 55 A 14 14 0 0 0 76 55 Z" fill="#E64A19"/>
+              <!-- 8 White Radiating Rays creating 9 Orange Sun Segments -->
+              <g stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="butt">
+                <line x1="76.9" y1="50.2" x2="32.5" y2="34.0"/>
+                <line x1="79.3" y1="46.0" x2="42.5" y2="15.2"/>
+                <line x1="83.0" y1="42.9" x2="59.0" y2="1.5"/>
+                <line x1="87.6" y1="41.2" x2="79.2" y2="-5.0"/>
+                <line x1="92.4" y1="41.2" x2="100.8" y2="-5.0"/>
+                <line x1="97.0" y1="42.9" x2="121.0" y2="1.5"/>
+                <line x1="100.7" y1="46.0" x2="137.5" y2="15.2"/>
+                <line x1="103.1" y1="50.2" x2="147.5" y2="34.0"/>
+              </g>
+              <!-- Bold Corporate Green SUNCRN Wordmark -->
+              <text x="90" y="85" text-anchor="middle" fill="#1B7A3D" font-family="'Arial Black', 'Plus Jakarta Sans', Impact, sans-serif" font-weight="900" font-size="31.5" letter-spacing="1.8">SUNCRN</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700">
+                PT Sunchirin Industries Indonesia
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 no-print">
+                Portal Karyawan
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight mt-0.5">
+              Working Calendar <span class="text-terracotta">2027</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+              Kalender Kerja Resmi — Tanpa Cuti Bersama, Tanpa Ganti Hari, dan Tanpa Shift R/W
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: View Switcher & Print Button -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 no-print">
+          <!-- 3-Mode Tab Navigation -->
+          <nav class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80" aria-label="Mode Tampilan Kalender">
+            <button type="button" id="tab-year" onclick="switchView('year')"
+              class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-2xs">
+              Kalender 12 Bulan
+            </button>
+            <button type="button" id="tab-month" onclick="switchView('month')"
+              class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+              Fokus Bulanan
+            </button>
+            <button type="button" id="tab-summary" onclick="switchView('summary')"
+              class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+              Daftar Libur & Rekap
+            </button>
+          </nav>
+
+          <!-- Print / PDF Action -->
+          <button type="button" onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateCharcoal hover:bg-slate-800 active:scale-[0.99] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Executive KPI Summary & Color Legend Bar -->
+    <section class="kpi-bar grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+      <!-- KPI 1: Active Working Days -->
+      <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Hari Kerja Aktif</p>
+          <p class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums" id="kpi-working">250 <span class="text-xs font-semibold text-slate-500">Hari</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slateCharcoal flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI 2: Weekends -->
+      <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akhir Pekan (Sab–Min)</p>
+          <p class="text-2xl font-extrabold text-blushText mt-0.5 tabular-nums" id="kpi-weekend">104 <span class="text-xs font-semibold text-slate-500">Hari</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-blushRose text-blushText flex items-center justify-center font-bold text-xs shrink-0">
+          S/M
+        </div>
+      </div>
+
+      <!-- KPI 3: National Holidays -->
+      <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Libur Nasional</p>
+          <p class="text-2xl font-extrabold text-terracotta mt-0.5 tabular-nums" id="kpi-holiday">18 <span class="text-xs font-semibold text-slate-500">Hari</span></p>
+          <p class="text-[10px] text-slate-400 mt-0.5">11 Hari Kerja • 7 Akhir Pekan</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI 4: Total Red Dates -->
+      <div class="kpi-card bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Tanggal Merah</p>
+          <p class="text-2xl font-extrabold text-slate-800 mt-0.5 tabular-nums" id="kpi-total-off">115 <span class="text-xs font-semibold text-slate-500">Hari</span></p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Dari 365 Hari Kalender</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-terracotta border border-rose-200 flex items-center justify-center font-extrabold text-xs shrink-0">
+          365
+        </div>
+      </div>
+
+      <!-- Color Legend Card -->
+      <div class="kpi-card col-span-2 lg:col-span-1 bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-2xs flex flex-col justify-center gap-1.5">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Keterangan Warna</p>
+        <div class="flex items-center gap-2 text-xs text-slate-700 font-medium">
+          <span class="w-3.5 h-3.5 rounded-sm bg-terracotta inline-block shrink-0"></span>
+          <span>Libur Nasional (18)</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-700 font-medium">
+          <span class="w-3.5 h-3.5 rounded-sm bg-blushRose border border-rose-200 inline-block shrink-0"></span>
+          <span>Akhir Pekan Sab–Min</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-700 font-medium">
+          <span class="w-3.5 h-3.5 rounded-sm bg-white border border-slate-300 inline-block shrink-0"></span>
+          <span>Hari Kerja Aktif (250)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: 12-MONTH FULL YEAR GRID                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-year" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Dynamically populated by JavaScript -->
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: SINGLE MONTH FOCUS VIEW                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-month" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <!-- Focus View Toolbar -->
+        <div class="bg-slateCharcoal text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="changeFocusMonth(-1)" aria-label="Bulan Sebelumnya"
+              class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <div>
+              <h2 id="focus-month-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">Januari 2027</h2>
+              <p id="focus-month-subtitle" class="text-xs text-slate-300 mt-0.5">19 Hari Kerja Aktif • 12 Tanggal Merah</p>
+            </div>
+            <button type="button" onclick="changeFocusMonth(1)" aria-label="Bulan Berikutnya"
+              class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="focus-month-select" class="text-xs text-slate-300 font-medium">Pilih Bulan:</label>
+            <select id="focus-month-select" onchange="setFocusMonth(Number(this.value))"
+              class="rounded-xl bg-white text-slate-900 text-xs font-bold px-3 py-2 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-terracotta cursor-pointer">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Focus View Split Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- Large Calendar Grid (2 cols) -->
+          <div class="lg:col-span-2 p-4 sm:p-6">
+            <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold">
+              <div class="py-2 text-slate-500">Senin</div>
+              <div class="py-2 text-slate-500">Selasa</div>
+              <div class="py-2 text-slate-500">Rabu</div>
+              <div class="py-2 text-slate-500">Kamis</div>
+              <div class="py-2 text-slate-500">Jumat</div>
+              <div class="py-2 rounded-lg bg-blushHeader/70 text-blushText">Sabtu</div>
+              <div class="py-2 rounded-lg bg-blushHeader/70 text-blushText">Minggu</div>
+            </div>
+            <div id="focus-month-grid" class="grid grid-cols-7 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Month Holiday & Stats Sidebar (1 col) -->
+          <div class="p-5 sm:p-6 bg-warmIvory/60 flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">
+                Hari Libur Nasional Bulan Ini
+              </h3>
+              <div id="focus-month-holidays" class="space-y-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-2.5 text-xs">
+              <h4 class="font-bold text-slate-800">Ringkasan Statistik Bulan</h4>
+              <div class="flex justify-between text-slate-600">
+                <span>Total Hari Kalender</span>
+                <span id="focus-stat-total" class="font-bold text-slate-900">31 Hari</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Hari Kerja Aktif</span>
+                <span id="focus-stat-working" class="font-bold text-slate-900">19 Hari</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Akhir Pekan (Sabtu & Minggu)</span>
+                <span id="focus-stat-weekend" class="font-bold text-blushText">10 Hari</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Libur Nasional di Hari Kerja</span>
+                <span id="focus-stat-hol-wd" class="font-bold text-terracotta">2 Hari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: HOLIDAY DIRECTORY & MONTHLY RECAP                             -->
+    <!-- ===================================================================== -->
+    <section id="view-summary" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left 7 Cols: Searchable & Filterable 18 National Holidays -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-slate-200 bg-slate-50/70 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Daftar Hari Libur Nasional 2027</h2>
+                <p class="text-xs text-slate-500">18 Hari Libur Nasional Resmi (Tanpa Cuti Bersama & Tanpa Ganti Hari)</p>
+              </div>
+              <span id="holiday-filter-count" class="inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-bold bg-terracotta/10 text-terracotta">
+                18 Hari
+              </span>
+            </div>
+
+            <!-- Search & Category Filter -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <input type="text" id="holiday-search" oninput="renderHolidayDirectory()"
+                  placeholder="Cari nama hari libur atau bulan (mis. Idulfitri, Agustus)..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slateCharcoal" />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+
+              <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 shrink-0">
+                <button type="button" onclick="setHolidayFilter('all')" id="hfilter-all"
+                  class="hfilter-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">
+                  Semua (18)
+                </button>
+                <button type="button" onclick="setHolidayFilter('weekday')" id="hfilter-weekday"
+                  class="hfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                  Hari Kerja (11)
+                </button>
+                <button type="button" onclick="setHolidayFilter('weekend')" id="hfilter-weekend"
+                  class="hfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                  Akhir Pekan (7)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4 w-10">No</th>
+                  <th class="py-3 px-4">Tanggal</th>
+                  <th class="py-3 px-4">Hari</th>
+                  <th class="py-3 px-4">Keterangan Hari Libur</th>
+                  <th class="py-3 px-4 text-right">Kategori</th>
+                </tr>
+              </thead>
+              <tbody id="holiday-directory-body" class="divide-y divide-slate-100 text-xs">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: 12-Month Recap Table & Visual Proportion Bars -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-slate-200 bg-slate-50/70">
+            <h2 class="text-base font-extrabold text-slate-900">Rekapitulasi Hari Kerja 2027</h2>
+            <p class="text-xs text-slate-500">Distribusi Hari Kerja Aktif & Tanggal Merah per Bulan</p>
+          </div>
+
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-2.5 px-3.5">Bulan</th>
+                  <th class="py-2.5 px-2 text-center">HK</th>
+                  <th class="py-2.5 px-2 text-center">Sab/Min</th>
+                  <th class="py-2.5 px-2 text-center">Libur</th>
+                  <th class="py-2.5 px-3.5 w-28">Proporsi HK</th>
+                </tr>
+              </thead>
+              <tbody id="monthly-recap-body" class="divide-y divide-slate-100 text-xs tabular-nums">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot class="bg-slateCharcoal text-white font-bold text-xs tabular-nums">
+                <tr>
+                  <td class="py-3 px-3.5">TOTAL 2027</td>
+                  <td class="py-3 px-2 text-center">250</td>
+                  <td class="py-3 px-2 text-center">104</td>
+                  <td class="py-3 px-2 text-center">18</td>
+                  <td class="py-3 px-3.5 text-right text-[11px] text-slate-200">68.5% Aktif</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-6 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-3">
+        <!-- Mini Vector Logo in Footer -->
+        <svg width="46" height="24" viewBox="0 0 180 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 30 55 A 60 60 0 0 1 150 55 L 104 55 A 14 14 0 0 0 76 55 Z" fill="#E64A19"/>
+          <g stroke="#FFFFFF" stroke-width="2.7">
+            <line x1="76.9" y1="50.2" x2="32.5" y2="34.0"/>
+            <line x1="79.3" y1="46.0" x2="42.5" y2="15.2"/>
+            <line x1="83.0" y1="42.9" x2="59.0" y2="1.5"/>
+            <line x1="87.6" y1="41.2" x2="79.2" y2="-5.0"/>
+            <line x1="92.4" y1="41.2" x2="100.8" y2="-5.0"/>
+            <line x1="97.0" y1="42.9" x2="121.0" y2="1.5"/>
+            <line x1="100.7" y1="46.0" x2="137.5" y2="15.2"/>
+            <line x1="103.1" y1="50.2" x2="147.5" y2="34.0"/>
+          </g>
+          <text x="90" y="85" text-anchor="middle" fill="#1B7A3D" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="31.5" letter-spacing="1.8">SUNCRN</text>
+        </svg>
+        <span class="font-bold text-slate-700">PT Sunchirin Industries Indonesia</span>
+      </div>
+      <div class="text-center sm:text-right">
+        Working Calendar 2027 • 250 Hari Kerja Aktif • 18 Hari Libur Nasional (Tanpa Cuti Bersama & Ganti Hari)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Date Detail Modal -->
+  <div id="dateModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-2xs p-4" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-xl overflow-hidden">
+      <!-- Modal Top Header -->
+      <div id="modalHeaderBanner" class="px-5 py-4 bg-slateCharcoal text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-white rounded-lg px-1.5 py-1 flex items-center justify-center">
+            <svg width="38" height="20" viewBox="0 0 180 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M 30 55 A 60 60 0 0 1 150 55 L 104 55 A 14 14 0 0 0 76 55 Z" fill="#E64A19"/>
+              <g stroke="#FFFFFF" stroke-width="2.7">
+                <line x1="76.9" y1="50.2" x2="32.5" y2="34.0"/>
+                <line x1="79.3" y1="46.0" x2="42.5" y2="15.2"/>
+                <line x1="83.0" y1="42.9" x2="59.0" y2="1.5"/>
+                <line x1="87.6" y1="41.2" x2="79.2" y2="-5.0"/>
+                <line x1="92.4" y1="41.2" x2="100.8" y2="-5.0"/>
+                <line x1="97.0" y1="42.9" x2="121.0" y2="1.5"/>
+                <line x1="100.7" y1="46.0" x2="137.5" y2="15.2"/>
+                <line x1="103.1" y1="50.2" x2="147.5" y2="34.0"/>
+              </g>
+              <text x="90" y="85" text-anchor="middle" fill="#1B7A3D" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="31.5" letter-spacing="1.8">SUNCRN</text>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">PT Sunchirin Industries Indonesia</p>
+            <p id="modalDayName" class="text-xs font-bold text-white">Jumat</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeDateModal()" aria-label="Tutup Detail"
+          class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-4">
+        <div>
+          <span id="modalBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+            Hari Kerja Aktif
+          </span>
+          <h3 id="modalDateTitle" class="text-2xl font-extrabold text-slate-900 mt-2">1 Januari 2027</h3>
+          <p id="modalHolidayNote" class="text-sm font-semibold text-terracotta mt-1 hidden">
+            Tahun Baru 2027 Masehi (New Year)
+          </p>
+        </div>
+
+        <div class="bg-warmIvory rounded-xl p-3.5 border border-slate-200/80 space-y-2 text-xs text-slate-600">
+          <div class="flex items-center justify-between">
+            <span>Status Operasional:</span>
+            <span id="modalStatusText" class="font-bold text-slate-900">Masuk Kerja Normal</span>
+          </div>
+          <div class="flex items-center justify-between border-t border-slate-200/70 pt-2">
+            <span>Minggu Kalender (ISO Week):</span>
+            <span id="modalWeekNumber" class="font-bold text-slate-800 tabular-nums">Week #1</span>
+          </div>
+          <div class="flex items-center justify-between border-t border-slate-200/70 pt-2">
+            <span>Kebijakan Kalender:</span>
+            <span class="font-medium text-slate-700">Standar Nasional (Non-Cuti Bersama)</span>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="closeDateModal()"
+            class="px-4 py-2 rounded-xl bg-slateCharcoal hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & 2027 Calendar Dataset -->
+  <script>
+    const YEAR = 2027;
+
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const DAYS_SHORT = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    const DAYS_FULL = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    // Official 18 National Holidays for 2027 (No Collective Leave, No Change Day/Shift)
+    const NATIONAL_HOLIDAYS = [
+      { no: 1,  date: '2027-01-01', month: 0,  day: 1,  label: 'Tahun Baru 2027 Masehi (New Year)' },
+      { no: 2,  date: '2027-01-05', month: 0,  day: 5,  label: 'Isra Mikraj Nabi Muhammad SAW 1448H' },
+      { no: 3,  date: '2027-02-06', month: 1,  day: 6,  label: 'Tahun Baru Imlek 2578 Kongzili (Chinese New Year)' },
+      { no: 4,  date: '2027-03-08', month: 2,  day: 8,  label: 'Hari Suci Nyepi Tahun Baru Saka 1949' },
+      { no: 5,  date: '2027-03-10', month: 2,  day: 10, label: 'Hari Raya Idulfitri 1448 Hijriah' },
+      { no: 6,  date: '2027-03-11', month: 2,  day: 11, label: 'Hari Raya Idulfitri 1448 Hijriah' },
+      { no: 7,  date: '2027-03-26', month: 2,  day: 26, label: 'Wafat Yesus Kristus (Good Friday)' },
+      { no: 8,  date: '2027-03-28', month: 2,  day: 28, label: 'Hari Kebangkitan Yesus Kristus (Easter Festive)' },
+      { no: 9,  date: '2027-05-01', month: 4,  day: 1,  label: 'Hari Buruh Internasional (Labor Day)' },
+      { no: 10, date: '2027-05-06', month: 4,  day: 6,  label: 'Kenaikan Yesus Kristus (Ascension of Jesus Christ)' },
+      { no: 11, date: '2027-05-17', month: 4,  day: 17, label: 'Hari Raya Iduladha 1448 Hijriah' },
+      { no: 12, date: '2027-05-20', month: 4,  day: 20, label: 'Hari Raya Waisak 2571 BE' },
+      { no: 13, date: '2027-06-01', month: 5,  day: 1,  label: 'Hari Lahir Pancasila' },
+      { no: 14, date: '2027-06-06', month: 5,  day: 6,  label: 'Tahun Baru Islam 1449 Hijriah' },
+      { no: 15, date: '2027-08-15', month: 7,  day: 15, label: 'Maulid Nabi Muhammad SAW' },
+      { no: 16, date: '2027-08-17', month: 7,  day: 17, label: 'Hari Kemerdekaan Republik Indonesia ke-82' },
+      { no: 17, date: '2027-12-25', month: 11, day: 25, label: 'Hari Raya Natal (Christmas Day)' },
+      { no: 18, date: '2027-12-26', month: 11, day: 26, label: 'Isra Mikraj Nabi Muhammad SAW 1449H' }
+    ];
+
+    // Quick lookup map by YYYY-MM-DD
+    const HOLIDAY_MAP = new Map();
+    NATIONAL_HOLIDAYS.forEach(item => {
+      const d = new Date(YEAR, item.month, item.day);
+      const jsDay = d.getDay(); // 0 = Sun, 6 = Sat
+      item.isWeekend = (jsDay === 0 || jsDay === 6);
+      item.dayName = DAYS_FULL[jsDay];
+      HOLIDAY_MAP.set(item.date, item);
+    });
+
+    let currentFocusMonth = 0; // 0 = January
+    let currentHolidayFilter = 'all';
+
+    function formatDateKey(year, monthIdx, day) {
+      const m = String(monthIdx + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    // Calculate ISO Week Number
+    function getISOWeekNumber(dateObj) {
+      const temp = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = temp.getUTCDay() || 7;
+      temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+      return Math.ceil((((temp - yearStart) / 86400000) + 1) / 7);
+    }
+
+    // Compute monthly statistics dynamically
+    function getMonthlyStats() {
+      const stats = [];
+      for (let m = 0; m < 12; m++) {
+        const totalDays = new Date(YEAR, m + 1, 0).getDate();
+        let weekends = 0;
+        let holidaysTotal = 0;
+        let holidaysWeekday = 0;
+        let workingDays = 0;
+
+        for (let d = 1; d <= totalDays; d++) {
+          const dateObj = new Date(YEAR, m, d);
+          const jsDay = dateObj.getDay();
+          const isWknd = (jsDay === 0 || jsDay === 6);
+          const key = formatDateKey(YEAR, m, d);
+          const hol = HOLIDAY_MAP.get(key);
+
+          if (isWknd) weekends++;
+          if (hol) {
+            holidaysTotal++;
+            if (!isWknd) holidaysWeekday++;
+          }
+          if (!isWknd && !hol) {
+            workingDays++;
+          }
+        }
+
+        stats.push({
+          monthIndex: m,
+          monthName: MONTHS_ID[m],
+          totalDays,
+          weekends,
+          holidaysTotal,
+          holidaysWeekday,
+          workingDays,
+          totalOff: totalDays - workingDays
+        });
+      }
+      return stats;
+    }
+
+    const MONTHLY_STATS = getMonthlyStats();
+
+    // Render View 1: 12-Month Grid
+    function renderYearGrid() {
+      const container = document.getElementById('view-year');
+      let html = '';
+
+      for (let m = 0; m < 12; m++) {
+        const stat = MONTHLY_STATS[m];
+        const firstDayJs = new Date(YEAR, m, 1).getDay(); // 0=Sun..6=Sat
+        const startOffset = (firstDayJs + 6) % 7; // Convert to Mon=0..Sun=6
+        const daysInMonth = stat.totalDays;
+        const monthHolidays = NATIONAL_HOLIDAYS.filter(h => h.month === m);
+
+        // Month Card Header
+        html += `
+          <article class="month-card bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md">
+            <div>
+              <div class="month-card-header bg-slateCharcoal text-white px-4 py-2.5 flex items-center justify-between">
+                <button type="button" onclick="openMonthInFocus(${m})" class="font-extrabold text-sm tracking-tight hover:underline text-left cursor-pointer" title="Lihat Fokus Bulanan ${stat.monthName}">
+                  ${stat.monthName} <span class="font-normal text-slate-300 text-xs">2027</span>
+                </button>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-white tabular-nums">
+                  ${stat.workingDays} HK
+                </span>
+              </div>
+
+              <!-- Weekday Header Row (Sen - Min) -->
+              <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-100 px-2.5 py-1.5 text-center text-[11px] font-bold">
+                ${DAYS_SHORT.map((dayLabel, idx) => {
+                  const isWknd = idx >= 5;
+                  return `<div class="${isWknd ? 'text-blushText bg-blushHeader/75 rounded-md py-0.5' : 'text-slate-500 py-0.5'}">${dayLabel}</div>`;
+                }).join('')}
+              </div>
+
+              <!-- Days Matrix (Always 42 cells = 6 rows for uniform card height) -->
+              <div class="month-card-grid grid grid-cols-7 gap-1 p-2.5">
+        `;
+
+        for (let cell = 0; cell < 42; cell++) {
+          const dayNum = cell - startOffset + 1;
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            html += `<div class="day-cell h-8"></div>`;
+          } else {
+            const dateKey = formatDateKey(YEAR, m, dayNum);
+            const hol = HOLIDAY_MAP.get(dateKey);
+            const colIdx = cell % 7;
+            const isWknd = colIdx >= 5;
+
+            let cellClasses = 'day-cell h-8 rounded-lg flex items-center justify-center text-xs font-semibold transition-transform active:scale-95 cursor-pointer tabular-nums ';
+            let titleAttr = `${dayNum} ${stat.monthName} 2027 — Hari Kerja Aktif`;
+
+            if (hol) {
+              cellClasses += 'bg-terracotta text-white font-bold shadow-2xs hover:brightness-110';
+              titleAttr = `${dayNum} ${stat.monthName} 2027 — Libur Nasional: ${hol.label}`;
+            } else if (isWknd) {
+              cellClasses += 'bg-blushRose text-blushText font-bold hover:bg-rose-200/80';
+              titleAttr = `${dayNum} ${stat.monthName} 2027 — Akhir Pekan`;
+            } else {
+              cellClasses += 'bg-white text-slate-700 hover:bg-slate-100';
+            }
+
+            html += `
+              <button type="button" onclick="openDateModal(${m}, ${dayNum})" title="${titleAttr}" class="${cellClasses}">
+                ${dayNum}
+              </button>
+            `;
+          }
+        }
+
+        html += `
+              </div>
+            </div>
+
+            <!-- Month Holiday Footer Notes -->
+            <div class="month-holiday-list px-3.5 py-2.5 bg-warmIvory/80 border-t border-slate-100 min-h-[54px] flex flex-col justify-center">
+        `;
+
+        if (monthHolidays.length === 0) {
+          html += `<p class="text-[11px] text-slate-400 italic">Tidak ada hari libur nasional</p>`;
+        } else {
+          html += `<ul class="space-y-1">`;
+          monthHolidays.forEach(h => {
+            html += `
+              <li class="flex items-start gap-1.5 text-[11px] leading-snug text-slate-700">
+                <span class="inline-block px-1.5 py-0.2 rounded bg-terracotta text-white font-bold text-[10px] tabular-nums shrink-0 mt-0.5">${h.day}</span>
+                <span class="line-clamp-1" title="${h.label}">${h.label}</span>
+              </li>
+            `;
+          });
+          html += `</ul>`;
+        }
+
+        html += `
+            </div>
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Render View 2: Single Month Focus
+    function renderFocusMonth() {
+      const stat = MONTHLY_STATS[currentFocusMonth];
+      document.getElementById('focus-month-title').textContent = `${stat.monthName} ${YEAR}`;
+      document.getElementById('focus-month-subtitle').textContent = `${stat.workingDays} Hari Kerja Aktif • ${stat.totalOff} Tanggal Merah`;
+      document.getElementById('focus-month-select').value = String(currentFocusMonth);
+
+      document.getElementById('focus-stat-total').textContent = `${stat.totalDays} Hari`;
+      document.getElementById('focus-stat-working').textContent = `${stat.workingDays} Hari`;
+      document.getElementById('focus-stat-weekend').textContent = `${stat.weekends} Hari`;
+      document.getElementById('focus-stat-hol-wd').textContent = `${stat.holidaysWeekday} Hari`;
+
+      const firstDayJs = new Date(YEAR, currentFocusMonth, 1).getDay();
+      const startOffset = (firstDayJs + 6) % 7;
+      const daysInMonth = stat.totalDays;
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      let gridHtml = '';
+      for (let cell = 0; cell < totalCells; cell++) {
+        const dayNum = cell - startOffset + 1;
+        if (dayNum < 1 || dayNum > daysInMonth) {
+          gridHtml += `<div class="h-16 sm:h-20 rounded-xl bg-slate-50/60 border border-slate-100"></div>`;
+        } else {
+          const dateKey = formatDateKey(YEAR, currentFocusMonth, dayNum);
+          const hol = HOLIDAY_MAP.get(dateKey);
+          const colIdx = cell % 7;
+          const isWknd = colIdx >= 5;
+
+          let cardClass = 'h-16 sm:h-20 rounded-xl p-2 flex flex-col justify-between text-left border transition-all cursor-pointer ';
+          let badgeHtml = '';
+
+          if (hol) {
+            cardClass += 'bg-terracotta text-white border-terracotta shadow-xs hover:brightness-105';
+            badgeHtml = `<span class="text-[10px] font-medium text-white/95 line-clamp-2 leading-tight">${hol.label}</span>`;
+          } else if (isWknd) {
+            cardClass += 'bg-blushRose text-blushText border-rose-200/80 hover:bg-rose-200/70';
+            badgeHtml = `<span class="text-[10px] font-semibold text-blushText/80">Akhir Pekan</span>`;
+          } else {
+            cardClass += 'bg-white text-slate-800 border-slate-200/90 hover:border-slateCharcoal/40 hover:bg-slate-50';
+            badgeHtml = `<span class="text-[10px] font-medium text-slate-400">Hari Kerja</span>`;
+          }
+
+          gridHtml += `
+            <button type="button" onclick="openDateModal(${currentFocusMonth}, ${dayNum})" class="${cardClass}">
+              <span class="text-sm sm:text-base font-extrabold tabular-nums">${dayNum}</span>
+              ${badgeHtml}
+            </button>
+          `;
+        }
+      }
+      document.getElementById('focus-month-grid').innerHTML = gridHtml;
+
+      // Sidebar holidays for this month
+      const monthHolidays = NATIONAL_HOLIDAYS.filter(h => h.month === currentFocusMonth);
+      const holContainer = document.getElementById('focus-month-holidays');
+      if (monthHolidays.length === 0) {
+        holContainer.innerHTML = `
+          <div class="rounded-xl bg-white border border-slate-200 p-4 text-xs text-slate-500">
+            Tidak terdapat hari libur nasional pada bulan <strong>${stat.monthName} 2027</strong>. Seluruh hari Senin–Jumat berjalan sebagai hari kerja aktif.
+          </div>
+        `;
+      } else {
+        holContainer.innerHTML = monthHolidays.map(h => `
+          <div onclick="openDateModal(${h.month}, ${h.day})" class="rounded-xl bg-white border border-slate-200 p-3 flex items-start gap-3 hover:border-terracotta/50 transition-colors cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex flex-col items-center justify-center shrink-0">
+              <span class="text-sm font-extrabold leading-none tabular-nums">${h.day}</span>
+              <span class="text-[9px] uppercase font-semibold mt-0.5">${stat.monthName.slice(0, 3)}</span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-900 leading-snug">${h.label}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${h.dayName}, ${h.day} ${stat.monthName} 2027 • ${h.isWeekend ? 'Jatuh di Akhir Pekan' : 'Jatuh di Hari Kerja'}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeFocusMonth(delta) {
+      currentFocusMonth = (currentFocusMonth + delta + 12) % 12;
+      renderFocusMonth();
+    }
+
+    function setFocusMonth(monthIdx) {
+      currentFocusMonth = monthIdx;
+      renderFocusMonth();
+    }
+
+    function openMonthInFocus(monthIdx) {
+      currentFocusMonth = monthIdx;
+      switchView('month');
+    }
+
+    // Render View 3: Holiday Directory & Monthly Recap Table
+    function renderHolidayDirectory() {
+      const query = (document.getElementById('holiday-search').value || '').trim().toLowerCase();
+      const tbody = document.getElementById('holiday-directory-body');
+
+      const filtered = NATIONAL_HOLIDAYS.filter(h => {
+        if (currentHolidayFilter === 'weekday' && h.isWeekend) return false;
+        if (currentHolidayFilter === 'weekend' && !h.isWeekend) return false;
+
+        if (query) {
+          const monthName = MONTHS_ID[h.month].toLowerCase();
+          const fullText = `${h.day} ${monthName} ${h.dayName.toLowerCase()} ${h.label.toLowerCase()}`;
+          return fullText.includes(query);
+        }
+        return true;
+      });
+
+      document.getElementById('holiday-filter-count').textContent = `${filtered.length} Hari`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 px-4 text-center text-xs text-slate-400">
+              Tidak ditemukan hari libur yang sesuai dengan pencarian "${query}".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(h => `
+        <tr onclick="openDateModal(${h.month}, ${h.day})" class="hover:bg-slate-50 transition-colors cursor-pointer">
+          <td class="py-3 px-4 font-bold text-slate-400 tabular-nums">${h.no}</td>
+          <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap tabular-nums">${h.day} ${MONTHS_ID[h.month]} 2027</td>
+          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${h.dayName}</td>
+          <td class="py-3 px-4 font-semibold text-slate-800">${h.label}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            ${h.isWeekend
+              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blushRose text-blushText">Akhir Pekan</span>`
+              : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-terracotta text-white">Hari Kerja</span>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function setHolidayFilter(filterType) {
+      currentHolidayFilter = filterType;
+      document.querySelectorAll('.hfilter-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-900', 'font-bold', 'shadow-2xs');
+        btn.classList.add('text-slate-600', 'font-semibold');
+      });
+      const activeBtn = document.getElementById(`hfilter-${filterType}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-slate-900', 'font-bold', 'shadow-2xs');
+        activeBtn.classList.remove('text-slate-600', 'font-semibold');
+      }
+      renderHolidayDirectory();
+    }
+
+    function renderMonthlyRecap() {
+      const tbody = document.getElementById('monthly-recap-body');
+      tbody.innerHTML = MONTHLY_STATS.map(s => {
+        const pct = Math.round((s.workingDays / s.totalDays) * 100);
+        return `
+          <tr onclick="openMonthInFocus(${s.monthIndex})" class="hover:bg-slate-50 transition-colors cursor-pointer">
+            <td class="py-2.5 px-3.5 font-bold text-slate-800">${s.monthName}</td>
+            <td class="py-2.5 px-2 text-center font-extrabold text-slate-900">${s.workingDays}</td>
+            <td class="py-2.5 px-2 text-center font-semibold text-blushText">${s.weekends}</td>
+            <td class="py-2.5 px-2 text-center font-semibold text-terracotta">${s.holidaysTotal}</td>
+            <td class="py-2.5 px-3.5">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-slateCharcoal" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-[10px] font-bold text-slate-500 w-7 text-right">${pct}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Tab View Switcher
+    function switchView(viewName) {
+      ['year', 'month', 'summary'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (v === viewName) {
+          el.classList.remove('hidden');
+          tab.classList.add('bg-white', 'text-slate-900', 'font-bold', 'shadow-2xs');
+          tab.classList.remove('text-slate-600', 'font-semibold');
+        } else {
+          el.classList.add('hidden');
+          tab.classList.remove('bg-white', 'text-slate-900', 'font-bold', 'shadow-2xs');
+          tab.classList.add('text-slate-600', 'font-semibold');
+        }
+      });
+
+      if (viewName === 'month') {
+        renderFocusMonth();
+      }
+    }
+
+    // Interactive Date Modal Controls
+    function openDateModal(monthIdx, dayNum) {
+      const dateObj = new Date(YEAR, monthIdx, dayNum);
+      const jsDay = dateObj.getDay();
+      const isWknd = (jsDay === 0 || jsDay === 6);
+      const dateKey = formatDateKey(YEAR, monthIdx, dayNum);
+      const hol = HOLIDAY_MAP.get(dateKey);
+
+      const headerBanner = document.getElementById('modalHeaderBanner');
+      const badge = document.getElementById('modalBadge');
+      const noteEl = document.getElementById('modalHolidayNote');
+      const statusText = document.getElementById('modalStatusText');
+
+      document.getElementById('modalDayName').textContent = DAYS_FULL[jsDay];
+      document.getElementById('modalDateTitle').textContent = `${dayNum} ${MONTHS_ID[monthIdx]} ${YEAR}`;
+      document.getElementById('modalWeekNumber').textContent = `Week #${getISOWeekNumber(dateObj)}`;
+
+      if (hol) {
+        headerBanner.className = 'px-5 py-4 bg-terracotta text-white flex items-center justify-between';
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-terracotta/15 text-terracotta';
+        badge.textContent = 'Hari Libur Nasional';
+        noteEl.textContent = hol.label;
+        noteEl.classList.remove('hidden');
+        statusText.textContent = 'Libur Nasional (Tanggal Merah)';
+        statusText.className = 'font-bold text-terracotta';
+      } else if (isWknd) {
+        headerBanner.className = 'px-5 py-4 bg-blushText text-white flex items-center justify-between';
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-blushRose text-blushText';
+        badge.textContent = 'Akhir Pekan (Weekend)';
+        noteEl.classList.add('hidden');
+        statusText.textContent = 'Libur Akhir Pekan (Sabtu / Minggu)';
+        statusText.className = 'font-bold text-blushText';
+      } else {
+        headerBanner.className = 'px-5 py-4 bg-slateCharcoal text-white flex items-center justify-between';
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
+        badge.textContent = 'Hari Kerja Aktif';
+        noteEl.classList.add('hidden');
+        statusText.textContent = 'Masuk Kerja Normal';
+        statusText.className = 'font-bold text-slate-900';
+      }
+
+      const modal = document.getElementById('dateModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDateModal() {
+      const modal = document.getElementById('dateModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('dateModal').addEventListener('click', function (e) {
+      if (e.target === this) closeDateModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDateModal();
+    });
+
+    // Initialize Application
+    (function init() {
+      // Populate month dropdown in Focus View
+      const selectEl = document.getElementById('focus-month-select');
+      selectEl.innerHTML = MONTHS_ID.map((mName, idx) =>
+        `<option value="${idx}">${mName} 2027 (${MONTHLY_STATS[idx].workingDays} HK)</option>`
+      ).join('');
+
+      renderYearGrid();
+      renderFocusMonth();
+      renderHolidayDirectory();
+      renderMonthlyRecap();
+    })();
+  </script>
+</body>
+</html>
